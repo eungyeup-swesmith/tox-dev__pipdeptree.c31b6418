@@ -233,7 +233,7 @@ class PackageDAG(Mapping[DistPackage, List[ReqPackage]]):
         :returns: Instance of same class with dict
 
         """
-        return self.__class__({k: sorted(v) for k, v in sorted(self._obj.items())})
+        return self.__class__({k: sorted(v, reverse=True) for k, v in sorted(self._obj.items())})
 
     # Methods required by the abstract base class Mapping
     def __getitem__(self, arg: DistPackage) -> list[ReqPackage] | None:  # type: ignore[override]
