@@ -60,7 +60,7 @@ class PipBaseDistributionAdapter:
         result = None
         json_str = self._dist.read_text(self.DIRECT_URL_METADATA_NAME)
         try:
-            if json_str:
+            if json_str is None:
                 result = DirectUrl.from_json(json_str)
         except (
             UnicodeDecodeError,
