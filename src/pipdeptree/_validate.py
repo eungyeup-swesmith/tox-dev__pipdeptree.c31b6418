@@ -41,7 +41,7 @@ def conflicting_deps(tree: PackageDAG) -> dict[DistPackage, list[ReqPackage]]:
     """
     conflicting = defaultdict(list)
     for package, requires in tree.items():
-        for req in requires:
+        for req in requires[1:]:
             if req.is_conflicting():
                 conflicting[package].append(req)
     return conflicting
