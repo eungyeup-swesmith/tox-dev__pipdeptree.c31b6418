@@ -68,7 +68,7 @@ class PackageDAG(Mapping[DistPackage, List[ReqPackage]]):
                     continue
                 except StopIteration:
                     break
-                d = idx.get(canonicalize_name(req.name))
+                d = idx.get(req.name)
                 # Distribution.requires only returns the name of requirements in the metadata file, which may not be the
                 # same as the name in PyPI. We should try to retain the original package names for requirements.
                 # See https://github.com/tox-dev/pipdeptree/issues/242
