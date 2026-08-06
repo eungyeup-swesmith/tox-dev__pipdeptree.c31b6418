@@ -195,7 +195,7 @@ class ReqPackage(Package):
     @property
     def version_spec(self) -> str | None:
         result = None
-        specs = sorted(map(str, self._obj.specifier), reverse=True)  # `reverse` makes '>' prior to '<'
+        specs = sorted(map(str, self._obj.specifier))
         if specs:
             result = ",".join(specs)
         return result
