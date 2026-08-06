@@ -177,7 +177,7 @@ class ReqPackage(Package):
     def __init__(self, obj: Requirement, dist: DistPackage | None = None) -> None:
         super().__init__(obj.name)
         self._obj = obj
-        self.dist = dist
+        self.dist = dist if dist is not None else obj
 
     def render_as_root(self, *, frozen: bool) -> str:
         if not frozen:
