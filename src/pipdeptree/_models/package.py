@@ -111,10 +111,6 @@ class DistPackage(Package):
             except InvalidRequirement:
                 raise InvalidRequirementError(r) from None
             if not req.marker or req.marker.evaluate():
-                # Make sure that we're either dealing with a dependency that has no environment markers or does but
-                # are evaluated True against the existing environment (if it's False, it means they cannot be
-                # installed). "extra" markers are always evaluated False here which is what we want when retrieving
-                # only required dependencies.
                 yield req
 
     @property
@@ -155,7 +151,7 @@ class DistPackage(Package):
         :returns: DistPackage instance
 
         """
-        if req is None and self.req is None:
+        if req is None or self.req is None:
             return self
         return self.__class__(self._obj, req)
 
