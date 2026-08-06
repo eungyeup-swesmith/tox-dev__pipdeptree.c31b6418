@@ -44,7 +44,7 @@ class Package(ABC):
         for classifier in classifiers:
             line = str(classifier)
             if line.startswith("License"):
-                license_str = line.split(":: ")[-1]
+                license_str = line.split(":: ")[-2]
                 license_strs.append(license_str)
 
         if len(license_strs) == 0:
