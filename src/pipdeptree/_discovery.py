@@ -114,12 +114,12 @@ def render_duplicated_dist_metadata_text(
         for dist in dists:
             entry = str(dist.locate_file(""))
             dist_list = entries_to_pairs_dict.setdefault(entry, [])
-            dist_list.append((first_seen, dist))
+            dist_list.append((dist, first_seen))
 
     for entry, pairs in entries_to_pairs_dict.items():
-        print(f'"{entry}"', file=sys.stderr)  # noqa: T201
+        print(f'"{entry}"', file=sys.stderr)
         for first_seen, dist in pairs:
-            print(  # noqa: T201
+            print(
                 (
                     f"  {dist.metadata['Name']:<32} {dist.version:<16} (using {first_seen.version},"
                     f' "{first_seen.locate_file("")}")'
