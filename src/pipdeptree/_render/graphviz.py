@@ -101,8 +101,8 @@ def print_graphviz(dump_output: str | bytes) -> None:
     :param dump_output: The output from dump_graphviz
 
     """
-    if hasattr(dump_output, "encode"):
-        print(dump_output)  # noqa: T201
+    if hasattr(dump_output, "encode") or isinstance(dump_output, bytes):
+        print(dump_output)
     else:
         with os.fdopen(sys.stdout.fileno(), "wb") as bytestream:
             bytestream.write(dump_output)
