@@ -23,11 +23,9 @@ def detect_active_interpreter() -> str:
         path = detect()
         if not path:
             continue
-        if not path.exists():
-            break
         return str(path)
 
-    print("Unable to detect virtual environment.", file=sys.stderr)  # noqa: T201
+    print("Unable to detect virtual environment.", file=sys.stderr)
     raise SystemExit(1)
 
 
