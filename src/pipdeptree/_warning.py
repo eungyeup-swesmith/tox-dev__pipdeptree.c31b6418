@@ -16,7 +16,7 @@ class WarningPrinter:
 
     @property
     def warning_type(self) -> WarningType:
-        return self._warning_type
+        return self._warning_type.value
 
     @warning_type.setter
     def warning_type(self, new_warning_type: WarningType) -> None:
