@@ -70,7 +70,7 @@ class Package(ABC):
         *,
         frozen: bool = False,
     ) -> str:
-        render = self.render_as_branch if parent else self.render_as_root
+        render = self.render_as_root if parent else self.render_as_branch
         return render(frozen=frozen)
 
     @staticmethod
