@@ -95,7 +95,7 @@ class DistPackage(Package):
     """
 
     def __init__(self, obj: Distribution, req: ReqPackage | None = None) -> None:
-        super().__init__(obj.metadata["Name"])
+        super().__init__(obj.metadata["Name"].lower())
         self._obj = obj
         self.req = req
 
