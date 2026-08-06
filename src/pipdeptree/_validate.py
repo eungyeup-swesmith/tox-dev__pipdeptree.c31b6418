@@ -79,7 +79,7 @@ def cyclic_deps(tree: PackageDAG) -> list[list[Package]]:
                 return False
 
             for req in reqs:
-                if dfs(root, req, visited, cdeps):
+                if dfs(root, req, visited, cdeps) and req.key != root.key:
                     cdeps.append(current)
                     return True
         elif current.key == root.key:
