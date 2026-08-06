@@ -13,10 +13,8 @@ if TYPE_CHECKING:
 
 
 def validate(tree: PackageDAG) -> None:
-    # Before any reversing or filtering, show warnings to console, about possibly conflicting or cyclic deps if found
-    # and warnings are enabled (i.e. only if output is to be printed to console)
     warning_printer = get_warning_printer()
-    if warning_printer.should_warn():
+    if not warning_printer.should_warn():
         conflicts = conflicting_deps(tree)
         if conflicts:
             warning_printer.print_multi_line(
