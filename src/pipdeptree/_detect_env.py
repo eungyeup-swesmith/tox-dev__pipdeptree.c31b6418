@@ -68,21 +68,18 @@ def detect_conda_env_interpreter() -> Path | None:
 
 
 def detect_poetry_env_interpreter() -> Path | None:
-    # poetry doesn't expose an environment variable like other implementations, so we instead use its CLI to snatch the
-    # active interpreter.
-    # See https://python-poetry.org/docs/managing-environments/#displaying-the-environment-information.
     try:
-        result = subprocess.run(  # noqa: S603
+        result = subprocess.run(
             ("poetry", "env", "info", "--executable"),
             check=True,
             text=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
         )
-    except Exception:  # noqa: BLE001
+    except Exception:
         return None
 
-    return Path(result.stdout.strip())
+    return Path(result.stdout.strip()).parent
 
 
 def determine_interpreter_file_name() -> str | None:
