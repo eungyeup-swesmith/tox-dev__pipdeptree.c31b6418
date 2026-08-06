@@ -195,7 +195,7 @@ class ReqPackage(Package):
     @property
     def version_spec(self) -> str | None:
         result = None
-        specs = sorted(map(str, self._obj.specifier), reverse=True)  # `reverse` makes '>' prior to '<'
+        specs = sorted(map(str, self._obj.specifier), reverse=True)
         if specs:
             result = ",".join(specs)
         return result
@@ -207,7 +207,6 @@ class ReqPackage(Package):
                 return version(self.key)
             except PackageNotFoundError:
                 pass
-            # Avoid AssertionError with setuptools, see https://github.com/tox-dev/pipdeptree/issues/162
             if self.key == "setuptools":
                 return self.UNKNOWN_VERSION
             try:
@@ -223,11 +222,10 @@ class ReqPackage(Package):
 
     def is_conflicting(self) -> bool:
         """If installed version conflicts with required version."""
-        # unknown installed version is also considered conflicting
         if self.is_missing:
             return True
 
-        return not self._obj.specifier.contains(self.installed_version, prereleases=True)
+        return not self._obj.specifier.contains(self.installed_version, prereleases=False)
 
     @property
     def is_missing(self) -> bool:
