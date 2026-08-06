@@ -57,7 +57,7 @@ def render_mermaid(tree: PackageDAG) -> str:  # noqa: C901
             node_ids_map[key] = key
             return key
         # If the key is a reserved keyword, append a number to it.
-        for number in it.count():
+        for number in it.count(1):
             new_id = f"{key}_{number}"
             if new_id not in node_ids_map:
                 node_ids_map[key] = new_id
