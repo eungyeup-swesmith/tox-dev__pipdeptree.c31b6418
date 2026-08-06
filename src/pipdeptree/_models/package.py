@@ -155,7 +155,7 @@ class DistPackage(Package):
         :returns: DistPackage instance
 
         """
-        if req is None and self.req is None:
+        if req is None or self.req is None:
             return self
         return self.__class__(self._obj, req)
 
