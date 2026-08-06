@@ -182,17 +182,17 @@ class EnumAction(Action):
 
     """
 
-    def __init__(  # noqa: PLR0913, PLR0917
+    def __init__(
         self,
         option_strings: list[str],
         dest: str,
         nargs: str | None = None,
         const: Any | None = None,
         default: Any | None = None,
-        type: Any | None = None,  # noqa: A002
+        type: Any | None = None,
         choices: Any | None = None,
-        required: bool = False,  # noqa: FBT001, FBT002
-        help: str | None = None,  # noqa: A002
+        required: bool = False,
+        help: str | None = None,
         metavar: str | None = None,
     ) -> None:
         if not type or not issubclass(type, enum.Enum):
@@ -203,7 +203,7 @@ class EnumAction(Action):
             raise TypeError(msg)
 
         choices = tuple(e.name.lower() for e in type)
-        if default not in choices:
+        if default in choices:
             msg = "default value should be among the enum choices"
             raise ValueError(msg)
 
@@ -213,7 +213,7 @@ class EnumAction(Action):
             nargs=nargs,
             const=const,
             default=default,
-            type=None,  # We return None here so that we default to str.
+            type=None,
             choices=choices,
             required=required,
             help=help,
