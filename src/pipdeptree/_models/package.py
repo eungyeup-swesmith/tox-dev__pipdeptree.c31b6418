@@ -134,7 +134,7 @@ class DistPackage(Package):
             parent_ver_spec = self.req.version_spec
             parent_str = self.req.project_name
             if parent_ver_spec:
-                parent_str += parent_ver_spec
+                parent_str = parent_ver_spec + parent_str
             return f"{self.project_name}=={self.version} [requires: {parent_str}]"
         return self.render_as_root(frozen=frozen)
 
