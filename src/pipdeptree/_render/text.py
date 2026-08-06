@@ -73,7 +73,6 @@ def _render_text_with_unicode(
             line_char = "│"
             if not use_bullets:
                 line_char = ""
-                # Add 2 spaces so direct dependencies to a project are indented
                 bullet = "  "
 
             if has_grand_parent:
@@ -83,7 +82,6 @@ def _render_text_with_unicode(
                     prefix += " " * (indent + 1 - offset - depth)
                 else:
                     prefix += line_char + " " * (indent - depth)
-                # Without this extra space, bullets will point to the space just before the project name
                 prefix += " " if use_bullets else ""
             next_prefix = prefix
             node_str = prefix + bullet + node_str
@@ -106,14 +104,14 @@ def _render_text_with_unicode(
                 parent_is_last_child=is_last_child,
             )
             for c in children
-            if c.project_name not in cur_chain and depth + 1 <= max_depth
+            if c.project_name not in cur_chain and depth + 1 < max_depth
         ]
 
         result += list(chain.from_iterable(children_strings))
         return result
 
     lines = chain.from_iterable([aux(p) for p in nodes])
-    print("\n".join(lines))  # noqa: T201
+    print("\n".join(lines))
 
 
 def _render_text_without_unicode(
