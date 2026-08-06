@@ -40,7 +40,11 @@ def render_json_tree(tree: PackageDAG) -> str:
 
         d: dict[str, str | list[Any] | None] = node.as_dict()  # type: ignore[assignment]
         if parent:
-            d["required_version"] = node.version_spec if isinstance(node, ReqPackage) and node.version_spec else "Any"
+            d["required_version"] = (
+                node.version_spec
+                if isinstance(node, ReqPackage) and node.version_spec
+                else d["installed_version"]
+            )
         else:
             d["required_version"] = d["installed_version"]
 
