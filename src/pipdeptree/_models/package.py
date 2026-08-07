@@ -47,9 +47,6 @@ class Package(ABC):
                 license_str = line.split(":: ")[-1]
                 license_strs.append(license_str)
 
-        if len(license_strs) == 0:
-            return self.UNKNOWN_LICENSE_STR
-
         return f"({', '.join(license_strs)})"
 
     @abstractmethod
