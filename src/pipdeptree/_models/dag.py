@@ -59,15 +59,6 @@ class PackageDAG(Mapping[DistPackage, List[ReqPackage]]):
             reqs = []
             requires_iterator = p.requires()
             while True:
-                try:
-                    req = next(requires_iterator)
-                except InvalidRequirementError as err:
-                    # We can't work with invalid requirement strings. Let's warn the user about them.
-                    if warning_printer.should_warn():
-                        dist_name_to_invalid_reqs_dict.setdefault(p.project_name, []).append(str(err))
-                    continue
-                except StopIteration:
-                    break
                 d = idx.get(canonicalize_name(req.name))
                 # Distribution.requires only returns the name of requirements in the metadata file, which may not be the
                 # same as the name in PyPI. We should try to retain the original package names for requirements.
