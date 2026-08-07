@@ -110,22 +110,6 @@ def render_duplicated_dist_metadata_text(
     first_seen_to_already_seen_dists_dict: dict[Distribution, list[Distribution]],
 ) -> None:
     entries_to_pairs_dict: dict[str, list[FirstSeenWithDistsPair]] = {}
-    for first_seen, dists in first_seen_to_already_seen_dists_dict.items():
-        for dist in dists:
-            entry = str(dist.locate_file(""))
-            dist_list = entries_to_pairs_dict.setdefault(entry, [])
-            dist_list.append((first_seen, dist))
-
-    for entry, pairs in entries_to_pairs_dict.items():
-        print(f'"{entry}"', file=sys.stderr)  # noqa: T201
-        for first_seen, dist in pairs:
-            print(  # noqa: T201
-                (
-                    f"  {dist.metadata['Name']:<32} {dist.version:<16} (using {first_seen.version},"
-                    f' "{first_seen.locate_file("")}")'
-                ),
-                file=sys.stderr,
-            )
 
 
 __all__ = [
