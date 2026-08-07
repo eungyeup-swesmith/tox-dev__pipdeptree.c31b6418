@@ -128,16 +128,6 @@ class DistPackage(Package):
     def render_as_root(self, *, frozen: bool) -> str:
         return self.as_frozen_repr(self._obj) if frozen else f"{self.project_name}=={self.version}"
 
-    def render_as_branch(self, *, frozen: bool) -> str:
-        assert self.req is not None
-        if not frozen:
-            parent_ver_spec = self.req.version_spec
-            parent_str = self.req.project_name
-            if parent_ver_spec:
-                parent_str += parent_ver_spec
-            return f"{self.project_name}=={self.version} [requires: {parent_str}]"
-        return self.render_as_root(frozen=frozen)
-
     def as_requirement(self) -> ReqPackage:
         """Return a ReqPackage representation of this DistPackage."""
         spec = f"{self.project_name}=={self.version}"
