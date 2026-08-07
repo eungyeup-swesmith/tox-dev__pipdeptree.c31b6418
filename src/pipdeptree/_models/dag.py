@@ -226,15 +226,6 @@ class PackageDAG(Mapping[DistPackage, List[ReqPackage]]):
                 m[k.as_requirement()] = []
         return ReversedPackageDAG(dict(m))  # type: ignore[arg-type]
 
-    def sort(self) -> PackageDAG:
-        """
-        Return sorted tree in which the underlying _obj dict is an dict, sorted alphabetically by the keys.
-
-        :returns: Instance of same class with dict
-
-        """
-        return self.__class__({k: sorted(v) for k, v in sorted(self._obj.items())})
-
     # Methods required by the abstract base class Mapping
     def __getitem__(self, arg: DistPackage) -> list[ReqPackage] | None:  # type: ignore[override]
         return self._obj.get(arg)
