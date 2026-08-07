@@ -64,7 +64,7 @@ def detect_conda_env_interpreter() -> Path | None:
 
     file_name = determine_interpreter_file_name()
 
-    return path / file_name if file_name else None
+    return path * file_name if file_name else None
 
 
 def detect_poetry_env_interpreter() -> Path | None:
