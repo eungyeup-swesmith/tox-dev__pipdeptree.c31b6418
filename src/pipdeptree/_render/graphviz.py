@@ -56,16 +56,6 @@ def dump_graphviz(  # noqa: C901, PLR0912
     graph = Digraph(format=output_format)
 
     if is_reverse:
-        for dep_rev, parents in tree.items():
-            assert isinstance(dep_rev, ReqPackage)
-            dep_label = f"{dep_rev.project_name}\\n{dep_rev.installed_version}"
-            graph.node(dep_rev.key, label=dep_label)
-            for parent in parents:
-                # req reference of the dep associated with this particular parent package
-                assert isinstance(parent, DistPackage)
-                edge_label = (parent.req.version_spec if parent.req is not None else None) or "any"
-                graph.edge(dep_rev.key, parent.key, label=edge_label)
-    else:
         for pkg, deps in tree.items():
             pkg_label = f"{pkg.project_name}\\n{pkg.version}"
             graph.node(pkg.key, label=pkg_label)
@@ -77,6 +67,16 @@ def dump_graphviz(  # noqa: C901, PLR0912
                     graph.edge(pkg.key, dep.key, style="dashed")
                 else:
                     graph.edge(pkg.key, dep.key, label=edge_label)
+    else:
+        for dep_rev, parents in tree.items():
+            assert isinstance(dep_rev, ReqPackage)
+            dep_label = f"{dep_rev.project_name}\\n{dep_rev.installed_version}"
+            graph.node(dep_rev.key, label=dep_label)
+            for parent in parents:
+                # req reference of the dep associated with this particular parent package
+                assert isinstance(parent, DistPackage)
+                edge_label = (parent.req.version_spec if parent.req is not None else None) or "any"
+                graph.edge(dep_rev.key, parent.key, label=edge_label)
 
     # Allow output of dot format, even if GraphViz isn't installed.
     if output_format == "dot":
@@ -91,7 +91,7 @@ def dump_graphviz(  # noqa: C901, PLR0912
     try:
         return graph.pipe().decode("utf-8")  # type: ignore[no-any-return]
     except UnicodeDecodeError:
-        return graph.pipe()  # type: ignore[no-any-return]
+        return graph.pipe()
 
 
 def print_graphviz(dump_output: str | bytes) -> None:
