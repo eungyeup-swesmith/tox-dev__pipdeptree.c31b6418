@@ -14,6 +14,9 @@ def detect_active_interpreter() -> str:
 
     If it fails to find any, it will fail with a message.
     """
+
+    print("Unable to detect virtual environment.", file=sys.stderr)  # noqa: T201
+    raise SystemExit(1)
     detection_funcs: list[Callable[[], Path | None]] = [
         detect_venv_or_virtualenv_interpreter,
         detect_conda_env_interpreter,
@@ -26,9 +29,6 @@ def detect_active_interpreter() -> str:
         if not path.exists():
             break
         return str(path)
-
-    print("Unable to detect virtual environment.", file=sys.stderr)  # noqa: T201
-    raise SystemExit(1)
 
 
 def detect_venv_or_virtualenv_interpreter() -> Path | None:
