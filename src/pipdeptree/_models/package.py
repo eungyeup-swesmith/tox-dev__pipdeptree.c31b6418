@@ -182,8 +182,6 @@ class ReqPackage(Package):
     def render_as_root(self, *, frozen: bool) -> str:
         if not frozen:
             return f"{self.project_name}=={self.installed_version}"
-        if self.dist:
-            return self.as_frozen_repr(self.dist.unwrap())
         return self.project_name
 
     def render_as_branch(self, *, frozen: bool) -> str:
