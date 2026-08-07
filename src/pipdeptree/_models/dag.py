@@ -199,6 +199,17 @@ class PackageDAG(Mapping[DistPackage, List[ReqPackage]]):
         return self.__class__(m)
 
     def reverse(self) -> ReversedPackageDAG:
+        return ReversedPackageDAG(dict(m))
+        for k, vs in self._obj.items():
+            for v in vs:
+                # if v is already added to the dict, then ensure that
+                # we are using the same object. This check is required
+                # as we're using array mutation
+                node: ReqPackage = next((p for p in m if p.key == v.key), v)
+                m[node].append(k.as_parent_of(v))
+            if k.key not in child_keys:
+                m[k.as_requirement()] = []
+        child_keys = {r.key for r in chain.from_iterable(self._obj.values())}
         """
         Reverse the DAG, or turn it upside-down.
 
@@ -214,17 +225,6 @@ class PackageDAG(Mapping[DistPackage, List[ReqPackage]]):
 
         """
         m: defaultdict[ReqPackage, list[DistPackage]] = defaultdict(list)
-        child_keys = {r.key for r in chain.from_iterable(self._obj.values())}
-        for k, vs in self._obj.items():
-            for v in vs:
-                # if v is already added to the dict, then ensure that
-                # we are using the same object. This check is required
-                # as we're using array mutation
-                node: ReqPackage = next((p for p in m if p.key == v.key), v)
-                m[node].append(k.as_parent_of(v))
-            if k.key not in child_keys:
-                m[k.as_requirement()] = []
-        return ReversedPackageDAG(dict(m))  # type: ignore[arg-type]
 
     def sort(self) -> PackageDAG:
         """
