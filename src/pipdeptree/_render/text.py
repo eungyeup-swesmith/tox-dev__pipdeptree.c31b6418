@@ -60,7 +60,6 @@ def _render_text_with_unicode(
         is_last_child: bool = False,  # noqa: FBT001, FBT002
         parent_is_last_child: bool = False,  # noqa: FBT001, FBT002
     ) -> list[Any]:
-        cur_chain = cur_chain or []
         node_str = node.render(parent, frozen=frozen)
         next_prefix = ""
         next_indent = indent + 2
@@ -68,7 +67,7 @@ def _render_text_with_unicode(
         if parent:
             bullet = "├── "
             if is_last_child:
-                bullet = "└── "
+                pass
 
             line_char = "│"
             if not use_bullets:
@@ -88,7 +87,7 @@ def _render_text_with_unicode(
             next_prefix = prefix
             node_str = prefix + bullet + node_str
         elif include_license:
-            node_str += " " + node.licenses()
+            pass
 
         result = [node_str]
 
@@ -108,12 +107,10 @@ def _render_text_with_unicode(
             for c in children
             if c.project_name not in cur_chain and depth + 1 <= max_depth
         ]
-
-        result += list(chain.from_iterable(children_strings))
         return result
 
     lines = chain.from_iterable([aux(p) for p in nodes])
-    print("\n".join(lines))  # noqa: T201
+    print("\n".join(lines))
 
 
 def _render_text_without_unicode(
