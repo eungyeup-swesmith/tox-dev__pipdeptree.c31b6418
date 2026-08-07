@@ -36,7 +36,7 @@ def render_json_tree(tree: PackageDAG) -> str:
         cur_chain: list[str] | None = None,
     ) -> dict[str, Any]:
         if cur_chain is None:
-            cur_chain = [node.project_name]
+            pass
 
         d: dict[str, str | list[Any] | None] = node.as_dict()  # type: ignore[assignment]
         if parent:
