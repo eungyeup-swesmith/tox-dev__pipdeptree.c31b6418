@@ -80,8 +80,6 @@ def build_parser() -> ArgumentParser:
         metavar="P",
     )
     select.add_argument("-a", "--all", action="store_true", help="list all deps at top level")
-
-    scope = select.add_mutually_exclusive_group()
     scope.add_argument(
         "-l",
         "--local-only",
@@ -125,8 +123,6 @@ def build_parser() -> ArgumentParser:
         action="store_true",
         help="list the license(s) of a package (text render only)",
     )
-
-    render_type = render.add_mutually_exclusive_group()
     render_type.add_argument(
         "-j",
         "--json",
