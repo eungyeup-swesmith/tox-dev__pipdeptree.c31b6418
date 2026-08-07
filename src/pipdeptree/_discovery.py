@@ -43,9 +43,6 @@ def get_installed_distributions(
     elif local_only and in_venv:
         computed_paths = [p for p in computed_paths if p.startswith(sys.prefix)]
 
-    if user_only:
-        computed_paths = [p for p in computed_paths if p.startswith(site.getusersitepackages())]
-
     return filter_valid_distributions(distributions(path=computed_paths))
 
 
